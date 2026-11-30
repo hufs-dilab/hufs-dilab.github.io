@@ -448,6 +448,7 @@ AoE가 아닌 학회 자체 시간대를 사용하는 경우 — 공식 CFP에�
 | Conference | Pattern | Fallback | 비고 |
 |---|---|---|---|
 | ICRA | `https://{YYYY}.ieee-icra.org/` | — | year subdomain |
+| IROS | `https://{YYYY}.ieee-iros.org/` | `ieee-ras.org/.../iros/` | year subdomain (2026~). 옛 `iros2025.org`·`iros2026.org` 는 파킹·리다이렉트라 쓰지 않는다. 차회 venue 는 RAS `iros-past-and-future-venues` 페이지 |
 | ICASSP | `https://{YYYY}.ieeeicassp.org/` | — | year subdomain |
 | InterSpeech | `https://interspeech{YYYY}.org/` | — | year in domain name |
 | CoRL | `https://www.corl.org/` | — | static (no year) |
@@ -457,7 +458,7 @@ AoE가 아닌 학회 자체 시간대를 사용하는 경우 — 공식 CFP에�
 
 | 패턴 유형 | 해당 학회 |
 |---|---|
-| `{YYYY}.<domain>` (year subdomain) | ACL, EACL, EMNLP, NAACL, IJCAI, ICRA, ICASSP |
+| `{YYYY}.<domain>` (year subdomain) | ACL, EACL, EMNLP, NAACL, IJCAI, ICRA, IROS, ICASSP |
 | `<domain>{YYYY}.org` (year in domain name) | COLING, SIGIR, InterSpeech, WWW |
 | `<domain>/Conferences/{YYYY}` (year in path) | ICLR, NeurIPS, ICML, CVPR, ICCV, ECCV, COLM |
 | `<domain>/<prefix>{YY or YYYY}/` (subpath) | WSDM, AISTATS, AAAI, RecSys, KDD, WMT |
@@ -664,7 +665,7 @@ JSON 최상위에 `journals_verified` + `journals`.
 ### 갱신 절차 (deadlines 갱신 때 함께)
 
 1. 지난 `presentation_deadlines` 제거
-2. 새 마감 확인 — J2C 페이지 `neurips.cc/public/JournalToConference` (NeurIPS·ICLR·ICML 차회 신청 마감), ICASSP 차회 CFP 의 "Published Journal Papers and Letters Due", TACL 메인 페이지의 발표 컷오프 공지, ICDE 차회 `important-dates.html` 의 TKDE Poster 행. ICDE 사이트는 차회 `cf-tkde-poster.html` 을 전년 문구 템플릿으로 먼저 열어 두므로, 그 페이지는 회차 연도·자격 기간이 바뀐 것을 확인한 뒤에만 근거로 쓴다 (2026-11-20 기준 ICDE 2027 판은 갱신됨. 단 important-dates 는 "5:00 p.m. Pacific Time", cf-tkde-poster 는 "11:59PM PST" 로 시각이 달라 이른 쪽 important-dates 를 따랐다)
+2. 새 마감 확인 — J2C 페이지 `neurips.cc/public/JournalToConference` (NeurIPS·ICLR·ICML 차회 신청 마감), ICASSP 차회 CFP 의 "Published Journal Papers and Letters Due", TACL 메인 페이지의 발표 컷오프 공지, ICDE 차회 `important-dates.html` 의 TKDE Poster 행, RA-L 메인 페이지 `ieee-ras.org/publications/ra-l/` 의 "Upcoming conferences" 학회별 transfer 기간(끝나는 날을 ICRA·IROS 마감으로 쓴다. 시간대 미기재). ICDE 사이트는 차회 `cf-tkde-poster.html` 을 전년 문구 템플릿으로 먼저 열어 두므로, 그 페이지는 회차 연도·자격 기간이 바뀐 것을 확인한 뒤에만 근거로 쓴다 (2026-11-20 기준 ICDE 2027 판은 갱신됨. 단 important-dates 는 "5:00 p.m. Pacific Time", cf-tkde-poster 는 "11:59PM PST" 로 시각이 달라 이른 쪽 important-dates 를 따랐다)
 3. `journals_verified` 를 오늘 날짜로 갱신
 4. 모든 `url`·`presentation_url`·`presentation_deadlines[].url` HTTP 200 확인
 
@@ -814,13 +815,13 @@ ICML 2027 venue: 대륙만 발표된 경우 ("South America" 트윗, 공식 사�
 4. **추정·외삽 금지 — 페이지에 명시 안 된 정보는 "no info" 로 보고**
 5. AoE 마감 변환 시 반드시 익일 `20:59 KST` 사용
 
-카테고리 분할 예시 (6 sub-agents):
-- NLP: ACL / EACL / EMNLP / NAACL / COLING / COLM / WMT
-- ML: ICLR / NeurIPS / ICML / AISTATS / AAAI / IJCAI
+카테고리 분할 예시 (6 sub-agents). 저널(섹션 7-4)도 태그 분야의 agent 가 함께 맡는다:
+- NLP: ACL / EACL / EMNLP / NAACL / COLING / COLM / WMT, 저널 TACL
+- ML: ICLR / NeurIPS / ICML / AISTATS / AAAI / IJCAI, 저널 TMLR / JMLR
 - CV: CVPR / ICCV / ECCV
-- IR·Web·Data: SIGIR / WSDM / RecSys / CIKM / ICDM / KDD / WWW
-- Robotics: ICRA / CoRL / RSS
-- Speech: ICASSP / InterSpeech
+- IR·Web·Data: SIGIR / WSDM / RecSys / CIKM / ICDM / KDD / WWW, 저널 TKDE
+- Robotics: ICRA / IROS / CoRL / RSS, 저널 RA-L
+- Speech: ICASSP / InterSpeech, 저널 TASLP
 
 ---
 
@@ -853,6 +854,7 @@ ICML 2027 venue: 대륙만 발표된 경우 ("South America" 트윗, 공식 사�
 > 3. **predicted → confirmed 가능한지** — 공식 발표되면 `predicted: false`
 > 4. **마감 지난 것 history 이동** — `upcoming.date < today` 면 history에 push, 차회 추정으로 새 upcoming
 > 5. **sub_event 새 추가/변경** — Student Abstract / SRW / Cycle 2 등
+> 6. **담당 저널의 학회 발표 마감** — 섹션 7-4 갱신 절차의 확인처에서 지난 마감·새 마감·`presentation_rule` 변경
 >
 > 출력: 학회별 변경 사항 표 (current / proposed / source URL).
 >
