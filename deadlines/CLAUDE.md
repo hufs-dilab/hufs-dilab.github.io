@@ -484,7 +484,8 @@ AoE가 아닌 학회 자체 시간대를 사용하는 경우 — 공식 CFP에�
 | `Short Paper` | 본 논문보다 늦게 마감하는 Short Papers 트랙. 본 마감이 지난 뒤 3-4-1 절대로 `upcoming.label` 에 쓴다 | WWW |
 | `Paper Update` | 본 마감 뒤 이미 제출한 논문을 고칠 수 있는 마지막 날 (새 제출 불가). 본 마감이 `upcoming.date`, 이것은 sub_event | InterSpeech |
 | `Final Paper` | 2단계 제출 학회에서 1단계(심사받는 extended abstract) 통과자만 내는 최종 논문 마감. 누구나 내야 하는 1단계 마감이 `upcoming.date`, 이것은 sub_event | RSS (2027~) |
-| `Paper` | shared task에서 시스템 제출과 별개인 description paper 마감. main `upcoming.date` 는 시스템(참가) 제출 마감을 쓰고, 논문 마감을 이 sub_event로 둔다 | WMT MT Eval |
+| `Paper` | shared task 학회의 일반 연구 논문 마감. main `upcoming.date` 는 시스템(참가) 제출 마감을 쓰고, 논문 마감을 이 sub_event로 둔다. 시스템 논문(system description)이 같은 날 마감이면 이것 하나로 적는다 | WMT MT Eval (research·system paper 공통 마감), IWSLT (Scientific Papers) |
+| `System Paper` | shared task 참가팀의 시스템 설명 논문(system description) 마감이 연구 논문(`Paper`)과 따로 있거나, 연구 논문 트랙이 없을 때 | IWSLT, SemEval |
 
 새 라벨 도입이 필요하면 이 룰북 표에 추가하고 커밋.
 
@@ -508,6 +509,8 @@ AoE가 아닌 학회 자체 시간대를 사용하는 경우 — 공식 CFP에�
 ### date 기준
 
 challenge 의 `date` 는 **참가자 시스템·결과 제출 마감** 으로 통일한다. 등록 마감, 데이터 공개일, 시스템 논문 마감, organizer 대상 제안서(proposal) 마감을 `date` 에 넣지 말 것.
+
+자체 평가 캠페인 row (WMT MT Eval, SemEval, IWSLT) 는 논문 마감을 `sub_events` 로 함께 적는다 (사용자 결정 2026-12-04). 라벨은 섹션 7 의 `Paper` / `System Paper` 중 학회의 논문 종류에 맞는 것. `Research Paper` 처럼 긴 라벨은 데스크톱 표에서 줄이 넘어가므로 쓰지 않는다. 논문 마감은 매년 있는 구조라 parent 가 predicted 여도 직전 회차 날짜로 predicted sub_event 를 둔다 (섹션 9 이중 예측 금지의 structural invariant 예외). 선례 (2026-12-04, 사용자 검토 전): SemEval 2027 공식 페이지는 논문 마감을 "February 2027" 로 월만 밝혀, 평가 기간(1/10~1/31)이 같은 2025 회차의 2/28 을 predicted 로 썼다.
 
 organizer 대상 제안서 마감은 참가자와 무관하므로 수록 대상이 아니다. 다만 **차회 challenge 확정 시점을 예측하는 근거**로 쓰이므로 섹션 11 의 모니터링 표에 기록한다.
 
