@@ -489,6 +489,8 @@ AoE가 아닌 학회 자체 시간대를 사용하는 경우 — 공식 CFP에�
 
 새 라벨 도입이 필요하면 이 룰북 표에 추가하고 커밋.
 
+System Demonstrations 마감은 수록하지 않는다 (사용자 결정 2026-12-07, NAACL·COLING 2027 Demo).
+
 ---
 
 ## 7-2. Challenges & Competitions
