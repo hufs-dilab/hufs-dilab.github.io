@@ -909,6 +909,7 @@ challenge 는 "제안 공모 -> 선정 -> 대회" 2단계라 학회 논문 마�
 | 매년 10월 말 | ICRA 차년도 competition 선정 | `{YYYY}.ieee-icra.org` |
 | 매년 11월 초 | IWSLT 차년도 shared task 선정 | iwslt.org/current-calls |
 | 매년 5~6월 | NeurIPS Competition Track / CIKM AnalytiCup 선정 | neurips.cc, cikm 개최년 사이트 |
+| 매년 12월 말 | FinNLP 워크샵 FinEval shared task 선정 (워크샵 선정 뒤 자체 task 공모를 따로 연다) | `sigfintech.github.io/finnlp{YYYY}/call-for-challenges.html` |
 
 2026-07 조사 기준 실측값: ICASSP 2027 선정 2026-08-07, SIGIR Futures 2026-09-30, ACL 계열 워크샵 통보 2026-10-02, ICRA 2027 통보 2026-10-31, IWSLT 2027 선정 2026-11-01.
 
